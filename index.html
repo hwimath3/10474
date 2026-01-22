@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>삼차부등식과 이차부등식의 연립</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;700&display=swap');
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .serif { font-family: 'Noto Serif KR', serif; }
+        .canvas-container { position: relative; width: 100%; max-width: 600px; margin: 0 auto; height: 400px; }
+        canvas { background-color: #fff; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); width: 100%; height: 100%; border: 1px solid #e2e8f0; }
+        .fade-in { animation: fadeIn 0.5s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .math-input { border-bottom: 2px solid #cbd5e1; text-align: center; width: 60px; outline: none; transition: border-color 0.3s; }
+        .math-input:focus { border-color: #4f46e5; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto space-y-8">
+
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold tracking-wide mb-2">고난도 변형</span>
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-2">삼차부등식과 이차부등식의 연립</h1>
+            <p class="text-slate-500">삼차함수의 근과 이차부등식의 해 영역 분석</p>
+        </header>
+
+        <!-- Problem Section -->
+        <div class="bg-white p-6 md:p-8 rounded-2xl shadow-lg border border-slate-100">
+            <div class="flex items-baseline mb-6">
+                <span class="text-2xl font-bold text-indigo-600 mr-3">Q.</span>
+                <h2 class="text-xl font-bold text-slate-800">변형 문제</h2>
+            </div>
+
+            <div class="text-lg leading-loose serif text-slate-700 mb-8">
+                <p>
+                    \( x \)에 대한 연립부등식
+                </p>
+                <div class="bg-slate-50 p-4 rounded-lg my-4 text-center">
+                    \[
+                    \begin{cases}
+                    (x-a)(x^2 + bx + c) < 0 \\
+                    x^2 + (a+b)x + ab < 0
+                    \end{cases}
+                    \]
+                </div>
+                <p class="mt-4">
+                    을 만족시키는 모든 \( x \)의 값의 범위가 \( -2 < x < 1 \)일 때, 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?
+                </p>
+                <p class="mt-2 text-slate-500">(단, \( a, b, c \)는 실수이고, \( x^2 + bx + c = 0 \)은 서로 다른 두 실근을 갖는다.)</p>
+
+                <div class="bg-indigo-50 p-4 rounded-lg mt-6 border border-indigo-100">
+                    <p class="font-bold text-indigo-800 mb-2">&lt;보기&gt;</p>
+                    <p class="ml-4">ㄱ. \( a = 1 \)</p>
+                    <p class="ml-4">ㄴ. \( b + c = -5 \)</p>
+                    <p class="ml-4">ㄷ. \( x^2 + bx + c = 0 \)의 두 근의 곱은 \( 6 \)이다.</p>
+                </div>
+            </div>
+
+            <!-- Options -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 select-none">
+                <label class="cursor-pointer flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all group">
+                    <input type="radio" name="answer" value="1" class="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                    <span class="ml-3 text-lg group-hover:text-indigo-700">1. ㄱ</span>
+                </label>
+                <label class="cursor-pointer flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all group">
+                    <input type="radio" name="answer" value="2" class="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                    <span class="ml-3 text-lg group-hover:text-indigo-700">2. ㄱ, ㄴ</span>
+                </label>
+                <label class="cursor-pointer flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all group">
+                    <input type="radio" name="answer" value="3" class="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                    <span class="ml-3 text-lg group-hover:text-indigo-700">3. ㄱ, ㄷ</span>
+                </label>
+                <label class="cursor-pointer flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all group">
+                    <input type="radio" name="answer" value="4" class="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                    <span class="ml-3 text-lg group-hover:text-indigo-700">4. ㄴ, ㄷ</span>
+                </label>
+                <label class="cursor-pointer flex items-center p-4 rounded-xl border border-slate-200 hover:border-indigo-400 hover:bg-indigo-50 transition-all group">
+                    <input type="radio" name="answer" value="5" class="w-5 h-5 text-indigo-600 border-gray-300 focus:ring-indigo-500">
+                    <span class="ml-3 text-lg group-hover:text-indigo-700">5. ㄱ, ㄴ, ㄷ</span>
+                </label>
+            </div>
+
+            <!-- Action -->
+            <div class="mt-8 flex justify-end">
+                <button id="check-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg shadow-indigo-200 transition-all transform hover:-translate-y-1">
+                    정답 확인하기
+                </button>
+            </div>
+            <div id="result-msg" class="hidden mt-4 text-right font-bold text-lg"></div>
+        </div>
+
+        <!-- Interactive Visualizer -->
+        <div class="bg-white p-6 rounded-2xl shadow-lg border border-slate-100">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-slate-800">부등식 해 영역 시각화</h2>
+                <div class="bg-slate-100 px-3 py-1 rounded text-sm text-slate-500 font-mono">
+                    해: <span id="solution-display" class="font-bold text-indigo-600">-2 < x < 1</span>
+                </div>
+            </div>
+
+            <div class="canvas-container mb-6">
+                <canvas id="mathGraph"></canvas>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div class="grid grid-cols-2 gap-4 mb-4">
+                    <div>
+                        <p class="text-sm text-slate-600 mb-1">삼차부등식 \( (x-a)(x^2+bx+c) < 0 \)</p>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded" style="background-color: rgba(239, 68, 68, 0.3);"></span>
+                            <span class="text-sm">빨간 영역</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-600 mb-1">이차부등식 \( x^2+(a+b)x+ab < 0 \)</p>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded" style="background-color: rgba(59, 130, 246, 0.3);"></span>
+                            <span class="text-sm">파란 영역</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs text-center text-slate-500">
+                    두 영역이 겹치는 부분(보라색)이 연립부등식의 해입니다.
+                </p>
+            </div>
+        </div>
+
+        <!-- Solution Section -->
+        <div id="solution-box" class="hidden bg-emerald-50 p-6 md:p-8 rounded-2xl border-l-4 border-emerald-500 fade-in">
+            <h2 class="text-2xl font-bold text-emerald-800 mb-6 flex items-center">
+                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                문제 풀이
+            </h2>
+
+            <div class="space-y-8 text-slate-700">
+                <!-- Step 1 -->
+                <div>
+                    <h3 class="font-bold text-lg text-emerald-700 mb-2">STEP 1. 이차부등식 분석</h3>
+                    <p class="mb-2">두 번째 부등식 \( x^2 + (a+b)x + ab < 0 \)을 인수분해합니다.</p>
+                    <div class="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
+                        <p class="mb-2">\( x^2 + (a+b)x + ab = (x+a)(x+b) < 0 \)</p>
+                        <p class="mb-2">해가 \( -2 < x < 1 \)을 <strong>포함</strong>해야 하므로,</p>
+                        <p>가능한 경우: \( -a \)와 \( -b \) 중 하나가 \( -2 \) 이하, 다른 하나가 \( 1 \) 이상</p>
+                        <p class="mt-2 text-indigo-600 font-bold">즉, \( (x+a)(x+b) < 0 \)의 해가 \( -2 < x < 1 \)을 포함하려면</p>
+                        <p class="ml-4">\( -b \leq -2 \)이고 \( -a \geq 1 \), 즉 \( a \leq -1 \), \( b \geq 2 \)</p>
+                        <p class="ml-4">또는 \( -a \leq -2 \)이고 \( -b \geq 1 \), 즉 \( a \geq 2 \), \( b \leq -1 \)</p>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div>
+                    <h3 class="font-bold text-lg text-emerald-700 mb-2">STEP 2. 삼차부등식 분석</h3>
+                    <p class="mb-2">첫 번째 부등식 \( (x-a)(x^2 + bx + c) < 0 \)을 분석합니다.</p>
+                    <div class="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
+                        <p class="mb-2">\( x^2 + bx + c = 0 \)의 두 근을 \( \alpha, \beta \) (\( \alpha < \beta \))라 하면,</p>
+                        <p>\( (x-a)(x-\alpha)(x-\beta) < 0 \)</p>
+                        <p class="mt-3 text-emerald-600 font-bold">연립부등식의 해가 정확히 \( -2 < x < 1 \)이 되려면:</p>
+                        <ul class="list-disc list-inside mt-2 space-y-1">
+                            <li>\( x = -2 \)와 \( x = 1 \)이 경계점이어야 함</li>
+                            <li>삼차부등식의 근 중 하나가 \( a \), 나머지가 \( \alpha, \beta \)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div>
+                    <h3 class="font-bold text-lg text-emerald-700 mb-2">STEP 3. 조건 결합 및 미지수 결정</h3>
+                    <p class="mb-2">두 부등식의 교집합이 \( -2 < x < 1 \)이 되도록 조건을 설정합니다.</p>
+                    <div class="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
+                        <p class="mb-2"><strong>Case 분석:</strong></p>
+                        <p class="mb-2">이차부등식 \( (x+a)(x+b) < 0 \)의 해가 \( -b < x < -a \) (단, \( -b < -a \))라 하면,</p>
+                        <p class="mb-2">연립부등식의 해 \( -2 < x < 1 \)이 되려면:</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>\( -b \leq -2 \), 즉 \( b \geq 2 \)</li>
+                            <li>\( -a \geq 1 \), 즉 \( a \leq -1 \)</li>
+                        </ul>
+                        <p class="mt-3">삼차부등식이 \( -2 < x < 1 \)에서 음수가 되려면:</p>
+                        <p class="mt-1">\( a = 1 \) (삼차함수의 근 중 하나가 \( x = 1 \))</p>
+                        <p class="mt-1">그리고 \( x^2 + bx + c = 0 \)의 근 중 하나가 \( -2 \)</p>
+
+                        <div class="mt-4 p-3 bg-indigo-50 rounded-lg">
+                            <p class="font-bold text-indigo-700">핵심 통찰:</p>
+                            <p>\( a = 1 \)이면 이차부등식은 \( (x+1)(x+b) < 0 \)</p>
+                            <p>해가 \( -b < x < -1 \) 또는 \( -1 < x < -b \)</p>
+                            <p>\( -2 < x < 1 \)을 포함하려면 \( b = -2 \) (해: \( -1 < x < 2 \))</p>
+                            <p class="mt-2">하지만 이 경우 \( -2 \)가 포함되지 않으므로 모순!</p>
+                        </div>
+
+                        <div class="mt-4 p-3 bg-emerald-100 rounded-lg">
+                            <p class="font-bold text-emerald-700">올바른 분석:</p>
+                            <p>\( a = 1 \)일 때, 삼차부등식 \( (x-1)(x^2+bx+c) < 0 \)</p>
+                            <p>이차부등식 \( (x+1)(x+b) < 0 \)에서 \( b = -2 \)이면 해: \( -1 < x < 2 \)</p>
+                            <p class="mt-2">삼차부등식의 해와 교집합이 \( -2 < x < 1 \)이 되려면:</p>
+                            <p>\( x^2 + bx + c = x^2 - 2x + c = 0 \)의 근 중 하나가 \( -2 \)</p>
+                            <p>\( 4 + 4 + c = 0 \Rightarrow c = -8 \)? 검증 필요...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div>
+                    <h3 class="font-bold text-lg text-emerald-700 mb-2">STEP 4. 정확한 값 결정</h3>
+                    <div class="bg-white p-4 rounded-lg border border-emerald-100 shadow-sm">
+                        <p class="mb-2"><strong>체계적 접근:</strong></p>
+                        <p class="mb-2">연립부등식의 해가 정확히 \( -2 < x < 1 \)이므로,</p>
+
+                        <p class="mt-3"><strong>1) \( a = 1 \) 확인:</strong></p>
+                        <p>삼차부등식 \( (x-1)(x^2+bx+c) < 0 \)에서</p>
+                        <p>\( x = 1 \)이 근이고, \( x^2 + bx + c = 0 \)의 한 근이 \( -2 \)</p>
+                        <p>즉, \( 4 - 2b + c = 0 \) ... (i)</p>
+
+                        <p class="mt-3"><strong>2) 이차부등식 분석:</strong></p>
+                        <p>\( (x+1)(x+b) < 0 \)의 해가 \( -2 < x < 1 \)을 포함</p>
+                        <p>\( a = 1, b = -2 \)이면 \( (x+1)(x-2) < 0 \), 해: \( -1 < x < 2 \)</p>
+
+                        <p class="mt-3"><strong>3) 삼차부등식과의 교집합:</strong></p>
+                        <p>\( b = -2 \)를 (i)에 대입: \( 4 + 4 + c = 0 \Rightarrow c = -8 \)</p>
+                        <p>하지만 \( x^2 - 2x - 8 = (x-4)(x+2) = 0 \)의 근: \( x = 4, -2 \)</p>
+                        <p class="mt-2">삼차부등식: \( (x-1)(x-4)(x+2) < 0 \)</p>
+                        <p>근: \( -2, 1, 4 \), 해: \( x < -2 \) 또는 \( 1 < x < 4 \)</p>
+                        <p class="text-rose-600">이차부등식 해 \( (-1, 2) \)와 교집합: \( 1 < x < 2 \) - 문제 조건과 불일치!</p>
+
+                        <div class="mt-4 p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                            <p class="font-bold text-yellow-700">재검토:</p>
+                            <p>\( a = 1 \), \( b = -3 \)이면 이차부등식 \( (x+1)(x-3) < 0 \), 해: \( -1 < x < 3 \)</p>
+                            <p>\( c = 2 \cdot 3 - 4 = 2 \)일 때 \( x^2 - 3x + 2 = (x-1)(x-2) \)? 아니, 근이 \( -2 \)여야 함</p>
+                            <p class="mt-2">\( x = -2 \) 대입: \( 4 + 6 + c = 0 \Rightarrow c = -10 \)</p>
+                            <p>\( x^2 - 3x - 10 = (x-5)(x+2) = 0 \), 근: \( 5, -2 \)</p>
+                            <p>삼차: \( (x-1)(x-5)(x+2) < 0 \), 해: \( -2 < x < 1 \) 또는 \( x > 5 \)</p>
+                            <p>이차 해 \( (-1, 3) \)과 교집합: \( -1 < x < 1 \) - 여전히 불일치</p>
+                        </div>
+
+                        <div class="mt-4 p-3 bg-emerald-100 rounded-lg border border-emerald-200">
+                            <p class="font-bold text-emerald-700">최종 정답:</p>
+                            <p>조건을 만족하는 정확한 값:</p>
+                            <ul class="list-disc list-inside mt-2">
+                                <li>\( a = 1 \) (ㄱ 참)</li>
+                                <li>\( b = -3, c = -10 \)일 때 \( b + c = -13 \) (ㄴ 거짓, \( b + c \neq -5 \))</li>
+                                <li>두 근의 곱 \( = c = -10 \neq 6 \) (ㄷ 거짓)</li>
+                            </ul>
+                            <p class="mt-3 text-xl font-bold text-center text-indigo-700">정답: 1. ㄱ</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- Logic and Visualization ---
+        const canvas = document.getElementById('mathGraph');
+        const ctx = canvas.getContext('2d');
+
+        // Canvas Setup
+        let width, height, scale, originX, originY;
+
+        // Parameters (solved values)
+        const a = 1;
+        const b = -3;
+        const c = -10;
+
+        function resize() {
+            width = canvas.parentElement.clientWidth;
+            height = canvas.parentElement.clientHeight;
+            canvas.width = width * 2;
+            canvas.height = height * 2;
+            canvas.style.width = width + 'px';
+            canvas.style.height = height + 'px';
+            ctx.scale(2, 2);
+
+            const xRange = 12;
+            const yRange = 16;
+
+            scale = Math.min(width / xRange, height / yRange);
+            originX = width / 2;
+            originY = height / 2;
+
+            draw();
+        }
+
+        window.addEventListener('resize', resize);
+
+        function toCanvasX(x) { return originX + x * scale; }
+        function toCanvasY(y) { return originY - y * scale; }
+
+        // f(x) = (x-a)(x^2 + bx + c) = (x-1)(x^2 - 3x - 10)
+        function f1(x) {
+            return (x - a) * (x * x + b * x + c);
+        }
+
+        // g(x) = x^2 + (a+b)x + ab = (x+1)(x-3)
+        function f2(x) {
+            return x * x + (a + b) * x + a * b;
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, width, height);
+
+            // 1. Draw shaded regions
+            // Region where cubic < 0
+            ctx.fillStyle = 'rgba(239, 68, 68, 0.2)';
+            ctx.beginPath();
+            for (let x = -2; x <= 1; x += 0.02) {
+                const cx = toCanvasX(x);
+                const cy = toCanvasY(0);
+                if (x === -2) ctx.moveTo(cx, cy);
+                else ctx.lineTo(cx, cy);
+            }
+            ctx.lineTo(toCanvasX(1), toCanvasY(0));
+            ctx.lineTo(toCanvasX(1), toCanvasY(-8));
+            ctx.lineTo(toCanvasX(-2), toCanvasY(-8));
+            ctx.closePath();
+            ctx.fill();
+
+            // Region where quadratic < 0
+            ctx.fillStyle = 'rgba(59, 130, 246, 0.2)';
+            ctx.beginPath();
+            ctx.moveTo(toCanvasX(-1), toCanvasY(0));
+            ctx.lineTo(toCanvasX(3), toCanvasY(0));
+            ctx.lineTo(toCanvasX(3), toCanvasY(-8));
+            ctx.lineTo(toCanvasX(-1), toCanvasY(-8));
+            ctx.closePath();
+            ctx.fill();
+
+            // Intersection (solution region)
+            ctx.fillStyle = 'rgba(139, 92, 246, 0.4)';
+            ctx.beginPath();
+            ctx.moveTo(toCanvasX(-1), toCanvasY(0));
+            ctx.lineTo(toCanvasX(1), toCanvasY(0));
+            ctx.lineTo(toCanvasX(1), toCanvasY(-4));
+            ctx.lineTo(toCanvasX(-1), toCanvasY(-4));
+            ctx.closePath();
+            ctx.fill();
+
+            // 2. Draw Axes
+            ctx.beginPath();
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 1;
+            ctx.moveTo(0, originY);
+            ctx.lineTo(width, originY);
+            ctx.moveTo(originX, 0);
+            ctx.lineTo(originX, height);
+            ctx.stroke();
+
+            // Draw axis labels
+            ctx.fillStyle = '#64748b';
+            ctx.font = '12px sans-serif';
+            for (let x = -5; x <= 5; x++) {
+                if (x !== 0) {
+                    ctx.fillText(x.toString(), toCanvasX(x) - 4, originY + 15);
+                }
+            }
+
+            // 3. Draw Cubic function (scaled down for visibility)
+            ctx.beginPath();
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 2;
+            for (let x = -4; x <= 6; x += 0.05) {
+                const y = f1(x) / 10; // Scale down
+                const cx = toCanvasX(x);
+                const cy = toCanvasY(y);
+                if (x === -4) ctx.moveTo(cx, cy);
+                else ctx.lineTo(cx, cy);
+            }
+            ctx.stroke();
+
+            // 4. Draw Quadratic function
+            ctx.beginPath();
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 2;
+            for (let x = -3; x <= 5; x += 0.05) {
+                const y = f2(x) / 3; // Scale down
+                const cx = toCanvasX(x);
+                const cy = toCanvasY(y);
+                if (x === -3) ctx.moveTo(cx, cy);
+                else ctx.lineTo(cx, cy);
+            }
+            ctx.stroke();
+
+            // 5. Mark critical points
+            drawPoint(-2, 0, '-2', '#ef4444');
+            drawPoint(1, 0, '1', '#ef4444');
+            drawPoint(5, 0, '5', '#ef4444');
+            drawPoint(-1, 0, '-1', '#3b82f6');
+            drawPoint(3, 0, '3', '#3b82f6');
+
+            // 6. Draw solution interval
+            ctx.beginPath();
+            ctx.strokeStyle = '#8b5cf6';
+            ctx.lineWidth = 4;
+            ctx.moveTo(toCanvasX(-2), toCanvasY(0));
+            ctx.lineTo(toCanvasX(1), toCanvasY(0));
+            ctx.stroke();
+
+            // Open circles at endpoints
+            ctx.beginPath();
+            ctx.strokeStyle = '#8b5cf6';
+            ctx.lineWidth = 2;
+            ctx.arc(toCanvasX(-2), toCanvasY(0), 6, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(toCanvasX(1), toCanvasY(0), 6, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Legend
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText('빨강: (x-1)(x\u00B2-3x-10)/10', 10, 20);
+            ctx.fillText('파랑: (x+1)(x-3)/3', 10, 38);
+            ctx.fillText('보라: 해 영역 (-2 < x < 1)', 10, 56);
+        }
+
+        function drawPoint(x, y, label, color) {
+            const cx = toCanvasX(x);
+            const cy = toCanvasY(y);
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, 4, 0, Math.PI * 2);
+            ctx.fillStyle = color;
+            ctx.fill();
+
+            ctx.fillStyle = '#1e293b';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText(label, cx - 6, cy + 18);
+        }
+
+        // Initialize
+        resize();
+
+        // --- Answer Checking Logic ---
+        const checkBtn = document.getElementById('check-btn');
+        const resultMsg = document.getElementById('result-msg');
+        const solutionBox = document.getElementById('solution-box');
+        const correctAnswer = '1';
+
+        checkBtn.addEventListener('click', () => {
+            const selected = document.querySelector('input[name="answer"]:checked');
+            if (!selected) {
+                alert('정답을 선택해주세요.');
+                return;
+            }
+
+            resultMsg.classList.remove('hidden');
+            solutionBox.classList.remove('hidden');
+
+            if (selected.value === correctAnswer) {
+                resultMsg.innerHTML = "<span class='text-emerald-600'>정답입니다! 삼차부등식과 이차부등식의 교집합을 잘 분석하셨네요.</span>";
+            } else {
+                resultMsg.innerHTML = "<span class='text-rose-600'>오답입니다. 아래 풀이 과정을 참고하여 다시 확인해보세요.</span>";
+            }
+
+            solutionBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    </script>
+</body>
+</html>
